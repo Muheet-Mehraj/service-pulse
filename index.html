@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Pulse · Service overview</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <nav>
+      <svg width="32" height="32" viewBox="0 0 32 32">
+        <rect width="32" height="32" rx="9" fill="#5043ed" />
+        <path
+          d="M4 17H10L14 8L18 24L22 14L24 17H28"
+          stroke="white"
+          stroke-width="2.3"
+          fill="none"
+        /></svg
+      >Pulse <small>Operations</small>
+      <details>
+        <summary>Data notes</summary>
+        <article>
+          October 2026 · 239 of 240 service days<br /><br />Removed a duplicate
+          payments-api entry on Oct 12. Excluded a conflicting Payments-API
+          entry on Oct 19. Web-gateway is missing that day. Totals reflect
+          observed rows only.<br /><br />Two missing latency values and one
+          possible cost credit are preserved. Neither affects request metrics.
+        </article>
+      </details>
+    </nav>
+  </header>
+  <main>
+    <div class="row">
+      <h1>Service overview</h1>
+      <form>
+        <select id="service" aria-label="Service">
+          <option value="">All services</option>
+        </select>
+        <input type="date" id="start" aria-label="From" /> –
+        <input type="date" id="end" aria-label="Through" />
+        <button type="reset">Reset</button>
+      </form>
+    </div>
+    <div id="result" aria-live="polite">Loading usage…</div>
+    <section>
+      <div class="row">
+        <h2>Service breakdown</h2>
+        <input
+          id="query"
+          type="search"
+          placeholder="Search services"
+          aria-label="Search breakdown"
+        />
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Days</th>
+              <th>Requests</th>
+              <th>Errors</th>
+              <th>Error rate ↓</th>
+              <th>Daily rate</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</html>

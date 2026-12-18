@@ -1,5 +1,21 @@
 # Pulse
 
+[Open the live dashboard](https://service-pulse-s2eq.onrender.com/)
+
+## Service overview
+
+The October 1–30 overview flags rising search errors and notes the missing web-gateway data for October 19.
+
+![All eight services with 44,229,319 recorded requests, 167,518 errors and a 0.38% error rate](docs/dashboard-overview.png)
+
+## Investigating search errors
+
+Select **Inspect service** and set the start date to October 17 to compare the final two weeks.
+
+![Search error rate rising from 0.84% on October 17–23 to 2.70% on October 24–30](docs/service-investigation.png)
+
+## Run locally
+
 Run **node server.mjs** with Node.js 20+ and open http://localhost:3000.
 No installs, credentials or build step. Run **node --test** for the data tests.
 

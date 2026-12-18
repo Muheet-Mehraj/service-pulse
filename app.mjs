@@ -60,7 +60,7 @@ function chart(values, color, days = null) {
         "</text>";
     if (v === null) return;
     path += (values[i - 1] == null ? "M" : "L") + x + " " + y;
-    if (big || values.length === 1)
+    if (big || (values[i - 1] == null && values[i + 1] == null))
       svg +=
         '<circle cx="' +
         x +
@@ -68,10 +68,10 @@ function chart(values, color, days = null) {
         y +
         '" r="3.5" fill="' +
         color +
-        '"><title>' +
-        (big ? days[i] + " · " : "") +
-        (metric === "rate" ? pct(v) : number(v)) +
-        "</title></circle>";
+        '">' +
+        (big ? "<title>" + days[i] + " · " +
+          (metric === "rate" ? pct(v) : number(v)) + "</title>" : "") +
+        "</circle>";
   });
   return (
     "<svg " +
@@ -124,7 +124,9 @@ function alertFor(groups, days) {
 }
 
 function render() {
-  const days = dates.filter((d) => d >= start.value && d <= end.value);
+  const days = dates.includes(start.value) && dates.includes(end.value)
+    ? dates.filter((d) => d >= start.value && d <= end.value)
+    : [];
   const data = rows.filter(
     (r) =>
       days.includes(r.date) && (!service.value || r.service === service.value),
@@ -156,6 +158,9 @@ function render() {
       : '<div class="cards">' +
         cards +
         "</div>" +
+        (days.includes("2026-10-19") && (!service.value || service.value === "web-gateway")
+          ? '<div class="coverage">Partial totals · Web-gateway data is missing for Oct 19.</div>'
+          : "") +
         alertFor(groups, days) +
         '<section><div class="row"><h2>Daily trend</h2><select id="metric" aria-label="Chart metric">' +
         Object.entries(fields)

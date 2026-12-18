@@ -27,3 +27,15 @@ test("snapshot has one unresolved gap and no duplicate service days", () => {
   assert.equal(rows.filter((r) => r.service === "web-gateway").length, 29);
   assert.equal(stats(rows).requests, 44229319);
 });
+
+test("October totals and search alert match the reviewed snapshot", () => {
+  const rows = clean(JSON.parse(readFileSync(new URL("usage.json", import.meta.url))));
+  assert.equal(stats(rows).errors, 167518);
+  const search = rows.filter(r => r.service === "search");
+  const week = start => stats(search.filter(r => {
+    const day = Number(r.date.slice(-2));
+    return day >= start && day < start + 7;
+  })).rate.toFixed(2);
+  assert.equal(week(17), "0.84");
+  assert.equal(week(24), "2.70");
+});
